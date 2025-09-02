@@ -11,4 +11,7 @@
     <select id="all" resultMap="goodsResultMap">
         SELECT * FROM goods
     </select>
+        <select id="findByItemName" resultMap="goodsResultMap">
+        SELECT * FROM goods WHERE name LIKE '%' || #{key} || '%' 
+    </select>
 </mapper>

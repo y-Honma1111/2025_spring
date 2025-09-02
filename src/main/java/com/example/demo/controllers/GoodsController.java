@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.example.demo.domains.Goods;
 import com.example.demo.mappers.GoodsMapper;
@@ -27,6 +29,13 @@ public class GoodsController {
 //		goods.add(new Goods("ひのきのぼう","こうげき"));
 		
 		model.addAttribute("goods",goods);
-		return "index";
+		return "search";
 	}
+	
+	@GetMapping("/api/goods/{key}")
+    @ResponseBody
+    public List<Goods> find(@PathVariable String key) {
+        List<Goods> goods = goodsMapper.findByItemName(key);
+        return goods;
+    }
 }
