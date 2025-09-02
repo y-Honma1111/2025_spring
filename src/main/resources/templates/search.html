@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>検索</title>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css" />
+</head>
+<body>
+	<header class="mb-4">
+	  <nav class="navbar navbar-light bg-light">
+	    <a href="/" class="navbar-brand">検索画面</a>
+	  </nav>
+	</header>
+	<div class="container">
+	    <div class="row">
+
+	      <div class="col">
+	        <div class="card">
+	          <div class="card-header">Search</div>
+	          <div class="card-body">
+	            <div class="form-group">
+	              <input type="text" id="words" class="form-control" />
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+
+	      <div class="col">
+	        <div class="card">
+	          <div class="card-header">Goods</div>
+	          <ul id="goodslist" class="list-group list-group-flush">
+	            <!-- ここに一覧を表示する -->
+				<li class="list-group-item"
+					th:each="goods : ${goods}"
+					th:text="${goods.name} + ' (' + ${goods.effect} + ')'"
+				></li>
+	          </ul>
+	        </div>
+	      </div>
+
+	    </div>
+	  </div>
+</body>
+</html>
