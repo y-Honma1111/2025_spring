@@ -1,17 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.demo.mappers.GoodsMapper">
-    <!-- 結果と結果を受け取るクラスの紐づけ -->
-    <resultMap id="goodsResultMap" type="com.example.demo.domains.Goods">
-      <result property="id" column="id" />
-      <result property="name" column="name"/>
-      <result property="effect" column="effect"/>
-    </resultMap>
-    <!-- SQL -->
-    <select id="all" resultMap="goodsResultMap">
-        SELECT * FROM goods
-    </select>
-        <select id="findByItemName" resultMap="goodsResultMap">
-        SELECT * FROM goods WHERE name LIKE '%' || #{key} || '%' 
-    </select>
+	<!-- 結果と結果を受け取るクラスの紐づけ -->
+	<resultMap id="goodsResultMap"
+		type="com.example.demo.domains.Goods">
+		<result property="id" column="id" />
+		<result property="name" column="name" />
+		<result property="effect" column="effect" />
+	</resultMap>
+	<!-- SQL -->
+	<select id="all" resultMap="goodsResultMap">
+		SELECT * FROM goods ORDER BY id ASC
+	</select>
+	<select id="findByItemName" resultMap="goodsResultMap">
+		SELECT * FROM goods WHERE name LIKE '%' || #{key} || '%' ORDER BY id ASC
+	</select>
+	<!-- 追加 -->
+	<insert id="insert"
+		parameterType="com.example.demo.domains.Goods">
+		INSERT INTO goods (name, effect)
+		VALUES (#{name}, #{effect})
+	</insert>
+	<!-- 編集 -->
+	<select id="findById" parameterType="int"
+		resultType="com.example.demo.domains.Goods">
+		SELECT id,name,effect
+		FROM goods
+		WHERE id = #{id}
+	</select>
+	<!-- 更新 -->
+	<update id="update"
+		parameterType="com.example.demo.domains.Goods">
+		UPDATE goods SET name = #{name}, effect = #{effect}
+		WHERE id = #{id}
+	</update>
+	<delete id="deleteById" parameterType="int">
+		DELETE FROM goods WHERE id = #{id}
+	</delete>
 </mapper>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>商品追加</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+  <header class="mb-4">
+    <nav class="navbar navbar-light bg-light">
+      <div class="d-flex align-items-center">
+        <!-- ホームアイコンだけのリンク -->
+        <a href="/" class="navbar-brand me-3">
+          <i class="fas fa-home"></i>
+        </a>
+
+        <!-- 「検索画面」テキストだけのリンク -->
+        <span class="navbar-text h5 mb-0">追加画面</span>
+      </div>
+    </nav>
+    </nav>
+  </header>
+
+  <!-- 成功メッセージ -->
+  <div th:if="${success}">
+    <script>alert("商品を追加しました！");</script>
+  </div>
+
+  <!-- 失敗メッセージ -->
+  <div th:if="${error}">
+    <script>alert("商品の追加に失敗しました…");</script>
+  </div>
+
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            商品追加フォーム
+          </div>
+          <div class="card-body">
+            <form action="/addItem" method="post">
+              <div class="mb-3">
+                <label for="name" class="form-label">グッズ名</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+              </div>
+              <div class="mb-3">
+                <label for="effect" class="form-label">効果</label>
+                <input type="text" class="form-control" id="effect" name="effect" required>
+              </div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-success">
+                  <i class="fas fa-check me-2"></i> 追加
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

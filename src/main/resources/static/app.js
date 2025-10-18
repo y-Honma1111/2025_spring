@@ -17,14 +17,18 @@ function search(event) {
 
   // load（通信完了）イベントに関数を登録する
   // この関数（第2引数）は登録された時点では実行されない
-  // あるイベントが発生したタイミングで実行されるこのような関数を「イベントリスナー」と呼ぶ
-  xhr.addEventListener('load', function() {
+  xhr.addEventListener('load', function () {
     // サーバからのレスポンス（文字列）をJSONに変換する
     const goods = JSON.parse(xhr.responseText);
     // メンバー一覧を書き換える
     let html = '';
-    goods.forEach(function(item){
-      html += '<li class="list-group-item">' + item.name + ' (' + item.effect + ')</li>';
+    goods.forEach(function (item) {
+      html += `
+		    <li class="list-group-item d-flex justify-content-between align-items-center">
+		      <span>${item.name} (${item.effect})</span>
+		      <a href="/edit/${item.id}" class="btn btn-primary btn-sm">編集</a>
+		    </li>
+		  `;
     });
     memberList.innerHTML = html;
   });
@@ -34,7 +38,7 @@ function search(event) {
 }
 
 // HTMLの読み込みが完了したタイミングで実行される関数を登録する
-window.onload = function() {
+window.onload = function () {
   // 検索フォーム要素を取得する
   const wordsInput = document.getElementById('words');
   // inputイベントに上で定義したsearch関数を登録する
