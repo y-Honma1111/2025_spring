@@ -23,10 +23,14 @@ function search(event) {
     // メンバー一覧を書き換える
     let html = '';
     goods.forEach(function (item) {
+	// isAdmin が true の時だけ aタグ（編集ボタン）を作成する
+	 const editButton = isAdmin 
+	 ? `<a href="/edit/${item.id}" class="btn btn-primary btn-sm">編集</a>` 
+	 : '';
       html += `
 		    <li class="list-group-item d-flex justify-content-between align-items-center">
 		      <span>${item.name} (${item.effect})</span>
-		      <a href="/edit/${item.id}" class="btn btn-primary btn-sm">編集</a>
+			  ${editButton}
 		    </li>
 		  `;
     });

@@ -35,8 +35,13 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter-test:3.0.4'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-//	 classpath("org.flywaydb:flyway-database-postgresql:10.7.2")
-//	implementation 'org.flywaydb:flyway-core:11.11.2'
+	
+	// --- ここから追加 ---
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
+	// --- ここまで追加 ---
+	
+
 }
 
 tasks.named('test') {

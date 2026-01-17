@@ -25,6 +25,11 @@ public class GoodsController {
 		this.goodsMapper = goodsMapper;
 	}
 
+	@GetMapping("/login")
+	public String showLoginPage() {
+		return "login"; // src/main/resources/templates/login.html を返す
+	}
+
 	//一旦検索ページに飛ばす
 	@GetMapping("/")
 	public String homeRedirect() {
@@ -37,6 +42,14 @@ public class GoodsController {
 		List<Goods> goods = goodsMapper.all();
 		model.addAttribute("goods", goods);
 		return "search";
+	}
+
+	//検索処理
+	@GetMapping("/api/goods/")
+	@ResponseBody
+	public List<Goods> find_all() {
+		List<Goods> goods = goodsMapper.all();
+		return goods;
 	}
 
 	//検索処理
