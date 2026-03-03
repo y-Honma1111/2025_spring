@@ -1,23 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ログイン</title>
-</head>
-<body>
-    <h2>ログイン</h2>
-    <div th:if="${param.error}" style="color: red;">
-        ユーザー名またはパスワードが正しくありません。
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+      .login-card {
+        max-width: 400px;
+        margin: 100px auto;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card login-card shadow-sm">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <div
+              class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+              style="width: 60px; height: 60px"
+            >
+              <i class="fa-solid fa-lock fa-lg"></i>
+            </div>
+            <h2 class="fw-bold">ログイン</h2>
+            <p class="text-muted small">アカウント情報を入力してください</p>
+          </div>
+
+          <div
+            th:if="${param.error}"
+            class="alert alert-danger d-flex align-items-center mb-4"
+            role="alert"
+          >
+            <i class="fa-solid fa-circle-exclamation me-2"></i>
+            <div style="font-size: 0.85rem">
+              ユーザー名かパスワードが違います
+            </div>
+          </div>
+
+          <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-secondary"
+                >ユーザー名</label
+              >
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"
+                  ><i class="fa-solid fa-user text-muted"></i
+                ></span>
+                <input
+                  type="text"
+                  name="username"
+                  class="form-control bg-light border-start-0 shadow-none"
+                  placeholder="Username"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label small fw-bold text-secondary"
+                >パスワード</label
+              >
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"
+                  ><i class="fa-solid fa-key text-muted"></i
+                ></span>
+                <input
+                  type="password"
+                  name="password"
+                  class="form-control bg-light border-start-0 shadow-none"
+                  placeholder="Password"
+                  required
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary w-100 py-2 fw-bold shadow-sm rounded-pill"
+            >
+              ログイン <i class="fa-solid fa-right-to-bracket ms-1"></i>
+            </button>
+          </form>
+        </div>
+      </div>
     </div>
-    
-    <form th:action="@{/login}" method="post">
-        <div>
-            <label>ユーザー名: <input type="text" name="username" required /></label>
-        </div>
-        <div>
-            <label>パスワード: <input type="password" name="password" required /></label>
-        </div>
-        <button type="submit">ログイン</button>
-    </form>
-</body>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
 </html>

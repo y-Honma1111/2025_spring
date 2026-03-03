@@ -17,6 +17,7 @@ public class SecurityConfig {
 		http
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers("/login", "/css/**", "/js/**", "/images/**").permitAll() // ログイン画面だけは誰でも見れるようにする
+						.requestMatchers("/user/**").hasRole("ADMIN")
 						.anyRequest().authenticated() // それ以外はログインが必要
 				)
 				.formLogin(login -> login
